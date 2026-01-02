@@ -132,7 +132,11 @@ def compute_num_jobs():
 def build_openfst():
     num_jobs = compute_num_jobs()
 
-    subprocess.check_call(["git", "submodule", "update", "--init", "--recursive"], cwd=os.path.dirname(__file__))
+    try:
+        subprocess.check_call(["git", "submodule", "update", "--recursive"])
+    except subprocess.CalledProcessError:
+        print("Warning: Could not update submodules. Assuming they are already initialized.")
+        pass
 
     build_args = [
         "-G",
@@ -161,7 +165,9 @@ def build_openfst():
 
 def main() -> None:
     if sys.platform.startswith("win32"):
-        build_openfst()
+        release_lib_dir = os.path.join(openfst_dir, "Release", "lib")
+        if not os.path.exists(release_lib_dir):
+            build_openfst()
     setup(
         name="pynini",
         version=__version__,

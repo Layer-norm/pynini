@@ -5,6 +5,7 @@ include LICENSE
 include NEWS
 include README.md
 include requirements.txt
+
 include extensions/*
 include pynini/*
 include pywrapfst/*
@@ -13,5 +14,14 @@ include tests/*
 include tests/testdata/*
 include third_party/bazel/*
 include third_party/Dockerfile
+
+recursive-include third_party/openfst/Release/include *.h *.inc
+recursive-include third_party/openfst/Release/lib *.lib
+include third_party/openfst/Release/LICENSE
 global-include *.bazel
 global-include *.bzl
+
+global-exclude third_party/openfst/.git*
+global-exclude third_party/openfst/build/*
+prune third_party/openfst/.git
+prune third_party/openfst/build

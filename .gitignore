@@ -7,3 +7,6 @@ dist
 third_party/openfst
 extensions/_pynini.cpp
 extensions/_pywrapfst.cpp
+venv-313
+uv.lock
+*.pyd

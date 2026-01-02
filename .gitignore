@@ -10,3 +10,4 @@ extensions/_pywrapfst.cpp
 venv-313
 uv.lock
 *.pyd
+MANIFEST

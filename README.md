@@ -1,11 +1,14 @@
-# OpenGrm Pynini
+# Pynini for Windows
 
-This is a a Python extension module for compiling, optimizing and applying
-grammar rules. Rules can be compiled into weighted finite state transducers,
-pushdown transducers, or multi-pushdown transducers. It uses OpenFst
-finite-state transducers (FSTs) and FST archives (FArs) as inputs and outputs.
+This repository is a fork of Pynini and will be updated when new release versions of Pynini are published, until Pynini decides to support Windows.
 
-This library is primarily developed by [Kyle Gorman](mailto:kbg@google.com).
+**Don't open a new Issue to request a specific commit build. Wait for a new stable release.**
+
+**Don't open Issues for general Pynini questions or non Windows related problems. Only Windows specific issues.** Any Issue opened that is not Windows specific will be closed automatically.
+
+**Don't request a wheel for your specific environment.**
+
+This project is maintained by [@SystemPanic](https://github.com/SystemPanic)
 
 If you use Pynini in your research, we would appreciate if you cite the
 following paper:
@@ -17,62 +20,23 @@ following paper:
 (Note that some of the code samples in the paper are now out of date and not
 expected to work.)
 
-## Dependencies
+### Windows instructions:
 
--   A standards-compliant C++17 compiler (GCC \>= 7 or Clang \>= 700)
--   The compatible recent version of [OpenFst](http://openfst.org) (see
-    [`NEWS`](NEWS) for this) built with the `grm` extensions (i.e., built with
-    `./configure --enable-grm`) and headers
--   [Python 3.6+](https://www.python.org) and headers
+#### Installing an existing release wheel:
 
-## Installation instructions
+1. Ensure that you have the correct Python version of the wheel. The Python version of the wheel is specified in the release version
+2. Download the wheel from the release version of your preference
+3. Install it with ```pip install DOWNLOADED_WHEEL_PATH```
 
-There are various ways to install Pynini depending on your platform.
+#### Building from source:
 
-### Windows
+A Visual Studio 2019 or newer is required to launch the compiler x64 environment. The installation path is referred in the instructions as VISUAL_STUDIO_INSTALL_PATH. For example, for Visual Studio 2022 default installation, replace VISUAL_STUDIO_INSTALL_PATH with C:\Program Files\Microsoft Visual Studio\2022\Community
 
-While Pynini is neither designed for nor tested on Windows, it can be installed
-using the
-[Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
-(WSL). Simply enter the WSL environment and follow the Linux instructions below.
-
-### MacOS
-
-The pre-compiled library can be installed from
-[`conda-forge`](https://conda-forge.org/) by running `conda install -c
-conda-forge pynini`.
-
-Alternatively, one can build from source from [PyPI](https://pypi.org/) by
-running `pip install pynini`.
-
-Finally, one can use [Bazel](https://bazel.build) to build from source by
-running `bazel build //:all` anywhere in the source tree.
-
-### Linux
-
-The pre-compiled library can be installed from
-[`conda-forge`](https://conda-forge.org/) by running `conda install -c
-conda-forge pynini`.
-
-Alternatively, one can install a pre-compiled
-[`manylinux`](https://github.com/pypa/manylinux) wheel from
-[PyPI](https://pypi.org/) by running `pip install pynini`. This will install the
-pre-compiled `manylinux` wheel (if available for the release and compatible with
-your platform), and build and install from source if not. Unlike the
-`conda-forge` option above, which also installs [OpenFst](http://openfst.org/)
-and [Graphviz](https://graphviz.org/), this does not install the OpenFst or
-Graphviz command-line tools. See the enclosed
-[`Dockerfile`](third_party/Dockerfile) for instructions for building and
-deploying `manylinux` wheels.
-
-Finally, one can use [Bazel](https://bazel.build) to build from source by
-running `bazel build //:all` anywhere in the source tree.
-
-## Testing
-
-To confirm successful installation, run `pip install -r requirements`, then
-`python tests/pynini_test.py`. If all tests pass, the final line will read `OK`;
-a successful run will log some errors to STDERR (this is working as expected).
+1. Open a Command Line (cmd.exe)
+2. Clone the Pynini for Windows repository: `cd C:\ & git clone https://github.com/SystemPanic/pynini-windows.git`
+3. Execute (in cmd) `VISUAL_STUDIO_INSTALL_PATH\VC\Auxiliary\Build\vcvarsall.bat x64`
+4. Change the working directory to the cloned repository path, for example: `cd C:\pynini-windows`
+6. Build & install: `pip install . --no-build-isolation`
 
 ## Python version support
 
